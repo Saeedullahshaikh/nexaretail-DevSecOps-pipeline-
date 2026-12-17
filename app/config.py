@@ -1,11 +1,13 @@
 import os
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class Settings:
     app_name: str
     app_version: str
     environment: str
+
 
 def load_settings() -> Settings:
     environment = os.getenv("APP_ENV", "development").strip().lower()
@@ -16,5 +18,6 @@ def load_settings() -> Settings:
     if not app_name or not app_version:
         raise RuntimeError("APP_NAME and APP_VERSION must not be empty.")
     return Settings(app_name, app_version, environment)
+
 
 settings = load_settings()
