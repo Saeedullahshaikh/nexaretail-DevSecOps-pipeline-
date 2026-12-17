@@ -1,0 +1,32 @@
+# Version control and local-only documentation
+.git
+.gitignore
+docs/
+
+# Python virtual environments, bytecode and test/tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Tests are run before image creation; they are not part of the runtime image
+tests/
+
+# Local configuration and environment files
+.env
+.env.*
+!.env.example
+
+# Build outputs and editor/OS files
+build/
+dist/
+*.egg-info/
+*.log
+.DS_Store
+.vscode/
+.idea/
