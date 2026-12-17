@@ -1,0 +1,1 @@
+"""NexaRetail application package."""
