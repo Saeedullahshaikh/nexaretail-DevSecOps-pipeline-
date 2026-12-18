@@ -14,7 +14,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/app/.venv
 
-COPY --from=uv /uv /uvx /bin/
+COPY --from=uv /usr/local/bin/uv /usr/local/bin/uvx /bin/
 
 # Dependency manifests first: application-source changes do not invalidate this layer.
 COPY pyproject.toml uv.lock .python-version ./
