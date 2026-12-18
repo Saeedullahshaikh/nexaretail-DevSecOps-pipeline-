@@ -23,11 +23,6 @@ RUN uv sync --locked --no-dev --no-install-project
 # Minimal production runtime.
 FROM ${PYTHON_IMAGE} AS runtime
 
-# Apply current Debian security updates to runtime OS packages.
-RUN apt-get update \
-    && apt-get upgrade -y \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
 
 ENV PATH="/app/.venv/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE=1 \
