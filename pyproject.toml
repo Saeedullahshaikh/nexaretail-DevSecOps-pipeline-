@@ -3,14 +3,18 @@ name = "nexaretail-orders-api"
 version = "1.0.0"
 description = "NexaRetail sample Orders API"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi==0.115.12", "uvicorn[standard]==0.34.2"]
+dependencies = [
+    "fastapi==0.168.3",
+    "uvicorn[standard]==0.34.2",
+]
 
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
     "httpx==0.28.1",
     "mypy>=2.5.0",
-    "pytest==8.3.5",
+    "pip-audit>=2.10.1",
+    "pytest==9.0.3",
     "ruff>=0.17.7",
 ]
 
