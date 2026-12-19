@@ -201,36 +201,33 @@ jobs:
       # Blocking gate: fail on fixable HIGH/CRITICAL vulnerabilities.
       - name: Trivy - Blocking vulnerability gate
         if: steps.build-image.outcome == 'success'
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
         with:
-          version: v0.77.0
-          cache: false
           scan-type: image
           image-ref: ${{ env.IMAGE_REF }}
           format: table
           vuln-type: os,library
           severity: HIGH,CRITICAL
-          ignore-unfixed: 'false'
+          ignore-unfixed: 'true'
           exit-code: '1'
 
       # Full audit: retain fixed and unfixed HIGH/CRITICAL findings.
       - name: Trivy - Full vulnerability report
         if: always() && steps.build-image.outcome == 'success'
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
         with:
-          version: v0.77.0
-          cache: false
           scan-type: image
           image-ref: ${{ env.IMAGE_REF }}
           format: json
           output: trivy-report.json
           vuln-type: os,library
+          severity: HIGH,CRITICAL
           ignore-unfixed: 'false'
           exit-code: '0'
 
       - name: Generate CycloneDX SBOM
         if: always() && steps.build-image.outcome == 'success'
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
         with:
           scan-type: image
           image-ref: ${{ env.IMAGE_REF }}
