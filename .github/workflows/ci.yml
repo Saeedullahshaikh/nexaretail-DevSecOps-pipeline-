@@ -208,7 +208,7 @@ jobs:
           format: table
           vuln-type: os,library
           severity: HIGH,CRITICAL
-          ignore-unfixed: 'true'
+          ignore-unfixed: 'false'
           exit-code: '1'
 
       # Full audit: retain fixed and unfixed HIGH/CRITICAL findings.
@@ -221,7 +221,6 @@ jobs:
           format: json
           output: trivy-report.json
           vuln-type: os,library
-          severity: HIGH,CRITICAL
           ignore-unfixed: 'false'
           exit-code: '0'
 
