@@ -31,6 +31,13 @@ ENV PATH="/app/.venv/bin:${PATH}" \
 
 WORKDIR /app
 
+# Apply available Debian security updates.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+
 # Dedicated unprivileged runtime identity.
 RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /app --no-create-home app
